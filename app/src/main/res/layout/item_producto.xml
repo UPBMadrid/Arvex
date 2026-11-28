@@ -20,30 +20,31 @@
             android:id="@+id/tvNumeroProducto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Producto #001"
+            android:text="PRODUCTO #001"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="#000000"/>
+            android:textColor="#1565C0"/>
 
         <TextView
             android:id="@+id/tvNombre"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="nombre del producto:"
+            android:text="Nombre del producto"
             android:layout_marginTop="10dp"/>
 
         <TextView
-            android:id="@+id/tvDescripción"
+            android:id="@+id/tvDescripcion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Descripción:"
+            android:text="Descripción"
             android:layout_marginTop="8dp"/>
 
         <TextView
             android:id="@+id/tvValor"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Valor:"
+            android:text="Precio"
+            android:textStyle="bold"
             android:layout_marginTop="6dp"/>
 
         <Button
@@ -52,7 +53,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:backgroundTint="#CC0000"
-            android:text="Eliminar producto"/>
+            android:text="Eliminar producto"
+            android:textAllCaps="false"/>
 
     </LinearLayout>
 

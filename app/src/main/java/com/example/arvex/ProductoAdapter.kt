@@ -3,12 +3,13 @@ package com.example.arvex
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.database.FirebaseDatabase
 import java.text.NumberFormat
 import java.util.Locale
-import android.widget.Button
-import com.google.firebase.database.FirebaseDatabase
 
 class ProductoAdapter(
     private val listaProductos: MutableList<Producto>
@@ -20,11 +21,14 @@ class ProductoAdapter(
     class ProductoViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
 
+        val tvNumeroProducto: TextView =
+            itemView.findViewById(R.id.tvNumeroProducto)
+
         val tvNombre: TextView =
             itemView.findViewById(R.id.tvNombre)
 
         val tvDescripcion: TextView =
-            itemView.findViewById(R.id.tvDescripción)
+            itemView.findViewById(R.id.tvDescripcion)
 
         val tvPrecio: TextView =
             itemView.findViewById(R.id.tvValor)
@@ -51,21 +55,46 @@ class ProductoAdapter(
 
         val producto = listaProductos[position]
 
-        holder.tvNombre.text = "Nombre: ${producto.nombre}"
-        holder.tvDescripcion.text = "Descripción: ${producto.descripcion}"
-
-        val formato = NumberFormat.getCurrencyInstance(
-            Locale("es", "CO")
+        // Numeración consecutiva de productos
+        val numeroProducto = String.format(
+            Locale.US,
+            "%03d",
+            position + 1
         )
 
-        holder.tvPrecio.text = "Total: ${formatoMoneda.format(producto.precio)}"
+        holder.tvNumeroProducto.text =
+            "PRODUCTO #$numeroProducto"
+
+        holder.tvNombre.text =
+            "Nombre: ${producto.nombre}"
+
+        holder.tvDescripcion.text =
+            "Descripción: ${producto.descripcion}"
+
+        holder.tvPrecio.text =
+            "Precio: ${formatoMoneda.format(producto.precio)}"
 
         holder.btnEliminar.setOnClickListener {
+
             FirebaseDatabase.getInstance()
                 .reference
                 .child("productos")
                 .child(producto.id)
                 .removeValue()
+                .addOnSuccessListener {
+                    Toast.makeText(
+                        holder.itemView.context,
+                        "Producto eliminado correctamente",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+                .addOnFailureListener { error ->
+                    Toast.makeText(
+                        holder.itemView.context,
+                        "Error al eliminar: ${error.message}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
         }
     }
 
